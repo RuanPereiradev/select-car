@@ -1,0 +1,50 @@
+Select Car Automóveis: site
+
+Abra o index.html no navegador. Páginas:
+  index.html                       landing page completa (nova)
+  estoque.html                     estoque com filtros e ficha de cada carro
+  carro-3d.html                    qualquer carro em 3D: carro-3d.html?carro=civic
+  corolla-3d.html                  atalho antigo, redireciona para o Corolla em 3D
+  index-versao-claude-design.html  versão anterior, guardada só para comparação
+
+Seções da landing page:
+  topo com vídeo da revelação, busca rápida, marcas, destaques do estoque
+  (carro em oferta + grade com filtros, ficha e simulação), por que a Select Car,
+  como funciona, simulador de financiamento, avaliação de troca, depoimentos de
+  clientes com fotos, entregas recentes, fotos da loja, dúvidas frequentes,
+  contato com mapa e rodapé.
+
+Como trocar o conteúdo:
+  assets/carros.js  LISTA ÚNICA DOS CARROS, usada pela landing, pelo estoque e pelo 3D.
+                    Cada carro tem nome, ano, km, preço, foto e as fotos do 3D (views3d).
+  index.html, na parte <script>:
+    REVIEWS  depoimentos (nome, cidade, foto, carro comprado, estrelas, texto).
+    BARS     distribuição das estrelas no resumo de avaliações.
+    RATE     taxa usada no simulador (0.0169 = 1,69% ao mês).
+
+Fotos para o 3D de cada carro (pasta assets/3d):
+  Tire 3 fotos do carro no pátio, todas da mesma altura e distância:
+    frente 3/4 (dianteira virada para a esquerda da foto)
+    lateral (dianteira virada para a direita), opcional
+    traseira 3/4 (traseira virada para a esquerda)
+  Recorte o fundo (fundo branco, 1800 x 760 px) e aponte os arquivos em views3d.
+  O site espelha as fotos sozinho para mostrar o outro lado do carro.
+  O interior 360° é o mesmo para todos os carros e é ilustrativo. Para um 360°
+  real de cada carro, são 6 fotos tiradas do centro da cabine (frente, trás,
+  esquerda, direita, teto e piso), por exemplo com uma câmera 360°.
+
+IMPORTANTE ANTES DE PUBLICAR
+  Os carros, preços, depoimentos, nomes, fotos de clientes, a nota 4,9 e as
+  127 avaliações são FICTÍCIOS, feitos só para o modelo. As fotos dos clientes
+  são rostos gerados por IA (pessoas que não existem). Troque tudo pelos dados
+  reais da loja (avaliações reais do Google, fotos reais de entregas com
+  autorização do cliente) antes de colocar o site no ar. Publicar avaliações
+  inventadas como se fossem reais é propaganda enganosa (Código de Defesa do
+  Consumidor).
+  As fotos dos carros vêm do Wikimedia Commons com licença livre. Os créditos
+  ficam no rodapé ("Créditos das imagens"). Se trocar pelas fotos reais dos
+  carros, pode apagar esses créditos.
+
+Para publicar: envie a pasta inteira (com a pasta assets) para qualquer
+hospedagem de site estático (Netlify, Vercel, GitHub Pages, Hostinger...).
+As fontes vêm do Google Fonts e o mapa do Google Maps: precisam de internet.

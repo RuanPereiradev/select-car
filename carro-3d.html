@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ver em 3D · Select Car Automóveis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#05070c}
+a{color:#d4a64a}a:hover{color:#f0c76a}
+@keyframes sc-pulse{0%{box-shadow:0 0 0 0 rgba(212,166,74,.55)}70%{box-shadow:0 0 0 14px rgba(212,166,74,0)}100%{box-shadow:0 0 0 0 rgba(212,166,74,0)}}
+.sc-hs{animation:sc-pulse 2s ease-out infinite;transition:transform .2s ease,background .2s ease}
+.sc-hs:hover{transform:translate(-50%,-50%) scale(1.15)!important;background:#f0c76a!important}
+.sc-tab{transition:background .2s ease,color .2s ease}
+.sc-round{transition:background .2s ease,border-color .2s ease}
+.sc-round:hover{background:rgba(255,255,255,.08);border-color:rgba(212,166,74,.8)}
+.sc-btn{transition:background .25s ease}
+.sc-btn:hover{background:#f0c76a}
+.sc-other{transition:border-color .2s ease,transform .2s ease}
+.sc-other:hover{transform:translateY(-2px);border-color:#d4a64a!important}
+</style>
+<style>body{margin:0}#dc-root{display:contents}</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-template">
+<div style="background: #05070c; color: #edebe6; font-family: 'Manrope', system-ui, sans-serif; width: 100%; overflow-x: hidden">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 22px clamp(20px, 4vw, 56px); border-bottom: 1px solid rgba(255,255,255,0.08)">
+<a href="estoque.html" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: #c9ccd2; text-decoration: none; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase">← Voltar ao estoque</a>
+<span style="font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.32em">SELECT CAR</span>
+<a class="sc-btn" href="{{ car.wa }}" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: {{ accent }}; color: #05070c; text-decoration: none; font-weight: 600; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase">Tenho interesse</a>
+</header>
+
+<section style="padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 56px) 0; max-width: 1440px; margin: 0 auto; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div>
+<p style="margin: 0 0 12px; font-size: 12px; letter-spacing: 0.4em; text-transform: uppercase; color: {{ accent }}">Estoque · Ver em 3D</p>
+<h1 style="margin: 0; font-family: 'Syncopate', sans-serif; font-weight: 700; font-size: clamp(30px, 4.2vw, 60px); line-height: 1.05; text-transform: uppercase">{{ car.name }}</h1>
+<p style="margin: 14px 0 0; font-size: 16px; color: #9aa0aa">{{ car.sub }}</p>
+</div>
+<div style="text-align: right">
+<p style="margin: 0 0 6px; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #9aa0aa">Preço</p>
+<p style="margin: 0; font-family: 'Syncopate', sans-serif; font-size: clamp(22px, 2.4vw, 34px); color: {{ accent }}">{{ car.price }}</p>
+</div>
+</section>
+
+<section aria-label="Visualizador 3D" style="padding: 28px clamp(20px, 4vw, 56px) 0; max-width: 1440px; margin: 0 auto; box-sizing: border-box">
+<div role="tablist" aria-label="Modo de visualização" style="display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,0.06); margin-bottom: 18px">
+<button type="button" role="tab" class="sc-tab" aria-selected="{{ tabs.ext }}" onClick="{{ toExt }}" style="min-height: 44px; padding: 0 26px; border: 0; border-radius: 999px; font-family: inherit; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; background: {{ tabs.extBg }}; color: {{ tabs.extFg }}">Exterior</button>
+<button type="button" role="tab" class="sc-tab" aria-selected="{{ tabs.int }}" onClick="{{ toInt }}" style="min-height: 44px; padding: 0 26px; border: 0; border-radius: 999px; font-family: inherit; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; background: {{ tabs.intBg }}; color: {{ tabs.intFg }}">Interior</button>
+</div>
+
+<div ref="{{ setStage }}" onPointerDown="{{ down }}" onPointerMove="{{ move }}" onPointerUp="{{ up }}" onPointerCancel="{{ up }}" style="position: relative; height: clamp(360px, 46vw, 640px); border-radius: 10px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: {{ cursor }}; background: {{ stageBg }}">
+
+<sc-if value="{{ isExt }}" hint-placeholder-val="{{ true }}">
+<div aria-hidden="true" style="position: absolute; left: 10%; right: 10%; bottom: 13%; height: 18%; background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.10), transparent 70%)"></div>
+<div style="position: absolute; inset: 0; perspective: 1400px">
+<sc-for list="{{ ext }}" as="v" hint-placeholder-count="6">
+<div style="position: absolute; left: 50%; top: 50%; width: min(96%, 1300px); aspect-ratio: 1800 / 760; transform: translate(-50%, -50%) translateX({{ v.x }}%) rotateY({{ v.ry }}deg) scale({{ v.sc }}); opacity: {{ v.o }}; z-index: {{ v.z }}; mix-blend-mode: multiply; pointer-events: none">
+<img src="{{ v.src }}" alt="{{ v.alt }}" draggable="false" style="width: 100%; height: 100%; display: block; transform: scaleX({{ v.flip }})">
+<sc-for list="{{ v.hs }}" as="h" hint-placeholder-count="0">
+<button type="button" data-hs="1" class="sc-hs" aria-label="{{ h.label }}" onClick="{{ h.pick }}" style="position: absolute; left: {{ h.x }}%; top: {{ h.y }}%; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff; background: {{ accent }}; transform: translate(-50%, -50%); cursor: pointer; pointer-events: {{ h.pe }}; opacity: {{ h.o }}; mix-blend-mode: normal; padding: 0"></button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 150; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, rgba(255,255,255,0) 52%, rgba(214,218,224,0.55) 85%, rgba(190,195,203,0.8) 100%)"></div>
+<p style="position: absolute; z-index: 151; left: 0; right: 0; top: 18px; margin: 0; text-align: center; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #5a606b">{{ extLabel }}</p>
+</sc-if>
+
+<sc-if value="{{ isInt }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; perspective: {{ sky.P }}px; overflow: hidden; background: #0b0d12">
+<div style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform: translateZ({{ sky.P }}px) rotateX({{ sky.pitch }}deg) rotateY({{ sky.yaw }}deg)">
+<sc-for list="{{ faces }}" as="f" hint-placeholder-count="6">
+<div style="position: absolute; left: -576px; top: -576px; width: 1152px; height: 1152px; transform: {{ f.t }} translateZ(-575px) scale(1.004); backface-visibility: hidden">
+<img src="{{ f.src }}" alt="" draggable="false" style="width: 100%; height: 100%; display: block">
+<sc-for list="{{ f.hs }}" as="h" hint-placeholder-count="0">
+<button type="button" data-hs="1" class="sc-hs" aria-label="{{ h.label }}" onClick="{{ h.pick }}" style="position: absolute; left: {{ h.x }}%; top: {{ h.y }}%; width: 40px; height: 40px; border-radius: 50%; border: 3px solid #fff; background: {{ accent }}; transform: translate(-50%, -50%); cursor: pointer; padding: 0"></button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+<p style="position: absolute; left: 0; right: 0; top: 16px; margin: 0; text-align: center; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #edebe6; text-shadow: 0 1px 6px rgba(0,0,0,0.8)">{{ intLabel }}</p>
+<p style="position: absolute; left: 16px; bottom: 14px; margin: 0; padding: 6px 12px; border-radius: 999px; background: rgba(5,7,12,0.7); font-size: 11px; letter-spacing: 0.14em; color: #c9ccd2">Representação 3D ilustrativa</p>
+</sc-if>
+
+<sc-if value="{{ card.show }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: absolute; z-index: 160; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(92%, 460px); box-sizing: border-box; padding: 18px 20px; border-radius: 10px; background: rgba(8,11,18,0.92); border: 1px solid rgba(212,166,74,0.45); display: flex; gap: 14px; align-items: flex-start">
+<div style="flex: 1; min-width: 0">
+<p style="margin: 0 0 6px; font-size: 15px; font-weight: 600; color: #f0c76a">{{ card.title }}</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #c9ccd2">{{ card.text }}</p>
+</div>
+<button type="button" data-hs="1" onClick="{{ closeCard }}" aria-label="Fechar detalhe" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #c9ccd2; font-size: 18px; cursor: pointer">×</button>
+</div>
+</sc-if>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px">
+<div style="display: flex; align-items: center; gap: 10px">
+<button type="button" class="sc-round" onClick="{{ prev }}" aria-label="Girar para a esquerda" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #edebe6; font-size: 18px; cursor: pointer">←</button>
+<button type="button" class="sc-round" onClick="{{ next }}" aria-label="Girar para a direita" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #edebe6; font-size: 18px; cursor: pointer">→</button>
+<sc-if value="{{ isInt }}" hint-placeholder-val="{{ false }}">
+<button type="button" class="sc-round" onClick="{{ zoomIn }}" aria-label="Aproximar" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #edebe6; font-size: 20px; cursor: pointer">+</button>
+<button type="button" class="sc-round" onClick="{{ zoomOut }}" aria-label="Afastar" style="width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); background: transparent; color: #edebe6; font-size: 20px; cursor: pointer">−</button>
+</sc-if>
+<span style="font-size: 13px; color: #9aa0aa; margin-left: 6px">{{ hint }}</span>
+</div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{ dots }}" as="d" hint-placeholder-count="6">
+<button type="button" onClick="{{ d.go }}" aria-label="{{ d.label }}" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center"><span style="display: block; width: {{ d.w }}px; height: 6px; border-radius: 3px; background: {{ d.c }}"></span></button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section aria-label="Outros carros em 3D" style="padding: 40px clamp(20px, 4vw, 56px) 0; max-width: 1440px; margin: 0 auto; box-sizing: border-box">
+<p style="margin: 0 0 14px; font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: #9aa0aa">Ver outro carro em 3D</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px">
+<sc-for list="{{ others }}" as="o" hint-placeholder-count="7">
+<a class="sc-other" href="{{ o.href }}" aria-current="{{ o.cur }}" style="display: block; border-radius: 8px; overflow: hidden; border: 1px solid {{ o.border }}; background: #ffffff; text-decoration: none">
+<img src="{{ o.src }}" alt="" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1800 / 760; object-fit: contain; mix-blend-mode: multiply">
+<span style="display: block; padding: 8px 10px; background: #0b0e14; color: #edebe6; font-size: 12px; line-height: 1.3">{{ o.name }}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: clamp(48px, 6vw, 80px) clamp(20px, 4vw, 56px) clamp(60px, 8vw, 110px); max-width: 1440px; margin: 0 auto; box-sizing: border-box">
+<h2 style="margin: 0 0 28px; font-family: 'Syncopate', sans-serif; font-size: clamp(20px, 2vw, 28px); text-transform: uppercase; letter-spacing: 0.08em">Ficha do carro</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; overflow: hidden">
+<sc-for list="{{ specs }}" as="s" hint-placeholder-count="8">
+<div style="background: #05070c; padding: 22px 22px 24px">
+<p style="margin: 0 0 8px; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #9aa0aa">{{ s.k }}</p>
+<p style="margin: 0; font-size: 18px; font-weight: 500">{{ s.v }}</p>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px">
+<a class="sc-btn" href="{{ car.wa }}" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; background: {{ accent }}; color: #05070c; text-decoration: none; font-weight: 600; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Falar sobre este carro</a>
+<a href="estoque.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 30px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.3); color: #edebe6; text-decoration: none; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase">Ver outros carros</a>
+</div>
+</section>
+</div>
+</template>
+<script src="assets/carros.js"></script>
+<script src="assets/preact.min.js"></script>
+<script src="assets/dc-runtime.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: 'ext', te: 0, yaw: 0, pitch: -6, fov: 100, sw: 1200, active: null, dragging: false };
+    const FL = 'assets/corolla-dianteira.jpg', R = 'assets/corolla-lateral.jpg', RR = 'assets/corolla-traseira.jpg';
+    this.H = {
+      farol: ['Faróis', 'Conjunto óptico dianteiro. [ESTADO DAS LENTES / TIPO DE LÂMPADA]'],
+      grade: ['Grade e para-choque', 'Frente com grade e logo Toyota. [OBSERVAÇÕES DA FRENTE]'],
+      roda: ['Rodas e pneus', 'Aro [ARO] · pneus [MARCA / ESTADO].'],
+      retro: ['Retrovisores', '[ELÉTRICOS? REBATÍVEIS?]'],
+      macaneta: ['Portas e maçanetas', 'Sedã 4 portas. [OBSERVAÇÕES DA LATARIA]'],
+      lanterna: ['Lanternas traseiras', 'Conjunto traseiro. [ESTADO DAS LANTERNAS]'],
+      porta_malas: ['Porta-malas', '[CAPACIDADE / OBSERVAÇÕES]'],
+      volante: ['Volante', 'Volante com comandos de áudio. [OUTROS COMANDOS / BORBOLETAS?]'],
+      painel: ['Painel de instrumentos', 'Velocímetro e conta-giros. [KM ATUAL]'],
+      radio: ['Som', 'Rádio com CD. [ENTRADAS: USB / AUX / BLUETOOTH?]'],
+      clima: ['Ar-condicionado', 'Controle digital de temperatura. [DIGITAL / MANUAL]'],
+      cambio: ['Câmbio', '[AUTOMÁTICO / MANUAL] · [Nº DE MARCHAS]'],
+      porta_luvas: ['Porta-luvas', 'Compartimento no lado do passageiro.'],
+      retrovisor: ['Retrovisor interno', '[ANTIOFUSCANTE?]'],
+      banco_mot: ['Banco do motorista', 'Revestimento [COURO / TECIDO] · [AJUSTE DE ALTURA?]'],
+      banco_pass: ['Banco do passageiro', 'Revestimento [COURO / TECIDO] · [ESTADO].'],
+      traseiro: ['Banco traseiro', 'Espaço para três passageiros. [ESTADO DO ESTOFADO]'],
+      porta: ['Porta do motorista', 'Forro, maçaneta e porta-objetos. [ESTADO]'],
+      porta_tras: ['Portas traseiras', '[VIDROS ELÉTRICOS NAS 4 PORTAS?]'],
+      vidro: ['Comandos da porta', '[VIDROS / TRAVAS / RETROVISORES ELÉTRICOS?]'],
+    };
+    const hsFL = [['farol', 44.7, 55.4], ['grade', 32.5, 55.4], ['roda', 53.7, 72.4], ['retro', 59.2, 40.8]];
+    const hsR = [['roda', 71.7, 73.5], ['macaneta', 47.5, 49.9], ['farol', 83.3, 53.8]];
+    const hsRR = [['lanterna', 43.3, 40.8], ['porta_malas', 33.3, 32.9], ['roda', 54.2, 67.6]];
+    const mir = (list) => list.map((h) => [h[0], 100 - h[1], h[2]]);
+    const money = (n) => 'R$ ' + Math.round(n).toLocaleString('pt-BR');
+    const all = window.SC_CARS || [];
+    const wanted = new URLSearchParams(location.search).get('carro');
+    const C = all.find((x) => x.id === wanted) || all.find((x) => x.id === 'corolla') || all[0];
+    this.isCorolla = C.id === 'corolla';
+    this.car = {
+      id: C.id, name: C.name, price: money(C.price),
+      sub: [C.year, C.km.toLocaleString('pt-BR') + ' km', C.gear, C.fuel, C.color].join(' · '),
+      wa: 'https://wa.me/5588997352608?text=' + encodeURIComponent('Olá! Tenho interesse no ' + C.name + ' ' + C.year + ' (' + money(C.price) + ') que vi em 3D no site.'),
+    };
+    this.carData = C;
+    if (this.isCorolla) {
+      this.views = [
+        { src: FL, flip: 1, name: 'Dianteira esquerda', hs: hsFL },
+        { src: R, flip: -1, name: 'Lateral esquerda', hs: mir(hsR) },
+        { src: RR, flip: -1, name: 'Traseira esquerda', hs: mir(hsRR) },
+        { src: RR, flip: 1, name: 'Traseira direita', hs: hsRR },
+        { src: R, flip: 1, name: 'Lateral direita', hs: hsR },
+        { src: FL, flip: -1, name: 'Dianteira direita', hs: mir(hsFL) },
+      ];
+    } else {
+      const v = C.views3d || { front: C.photo, rear: C.photo };
+      this.views = v.side ? [
+        { src: v.front, flip: 1, name: 'Dianteira esquerda', hs: [] },
+        { src: v.side, flip: -1, name: 'Lateral esquerda', hs: [] },
+        { src: v.rear, flip: -1, name: 'Traseira esquerda', hs: [] },
+        { src: v.rear, flip: 1, name: 'Traseira direita', hs: [] },
+        { src: v.side, flip: 1, name: 'Lateral direita', hs: [] },
+        { src: v.front, flip: -1, name: 'Dianteira direita', hs: [] },
+      ] : [
+        { src: v.front, flip: 1, name: 'Dianteira esquerda', hs: [] },
+        { src: v.rear, flip: -1, name: 'Traseira esquerda', hs: [] },
+        { src: v.rear, flip: 1, name: 'Traseira direita', hs: [] },
+        { src: v.front, flip: -1, name: 'Dianteira direita', hs: [] },
+      ];
+    }
+    this.others = all.filter((x) => x.views3d).map((x) => ({
+      href: 'carro-3d.html?carro=' + x.id, name: x.name + ' ' + x.year, src: x.views3d.front,
+      cur: x.id === C.id ? 'page' : 'false', border: x.id === C.id ? '#d4a64a' : 'rgba(255,255,255,0.1)',
+    }));
+    // 360° interior: six cube faces rendered from the centre of the cabin
+    this.faces = [
+      { k: 'front', t: 'rotateY(0deg)', src: 'assets/interior-frente.jpg', hs: [['volante', 18.3, 70.0], ['painel', 26.5, 63.5], ['radio', 50.0, 77.1], ['clima', 56.0, 84.5], ['cambio', 50.0, 90.6], ['porta_luvas', 75.7, 83.8], ['retrovisor', 50.0, 35.2], ['porta', 8.0, 72.0]] },
+      { k: 'right', t: 'rotateY(-90deg)', src: 'assets/interior-direita.jpg', hs: [['porta_tras', 93.0, 77.9]] },
+      { k: 'back', t: 'rotateY(180deg)', src: 'assets/interior-tras.jpg', hs: [['traseiro', 50.0, 75.0]] },
+      { k: 'left', t: 'rotateY(90deg)', src: 'assets/interior-esquerda.jpg', hs: [['vidro', 77.5, 88.3]] },
+      { k: 'top', t: 'rotateX(-90deg)', src: 'assets/interior-teto.jpg', hs: [] },
+      { k: 'bottom', t: 'rotateX(90deg)', src: 'assets/interior-piso.jpg', hs: [['banco_mot', 10.0, 25.0], ['banco_pass', 90.0, 25.0]] },
+    ];
+    if (!this.isCorolla) this.faces.forEach((f) => { f.hs = []; });
+    this.dirs = [['Painel', 0], ['Lado do passageiro', 90], ['Banco traseiro', 180], ['Lado do motorista', 270]];
+    this.setStage = (el) => {
+      if (this.ro) { this.ro.disconnect(); this.ro = null; }
+      this.stage = el;
+      if (el && typeof ResizeObserver !== 'undefined') {
+        this.ro = new ResizeObserver(() => this.setState({ sw: el.clientWidth || 1200 }));
+        this.ro.observe(el);
+      }
+    };
+    this.down = (e) => {
+      if (e.target && e.target.closest && e.target.closest('[data-hs]')) return;
+      this.drag = { x: e.clientX, y: e.clientY, te: this.state.te, yaw: this.state.yaw, pitch: this.state.pitch };
+      cancelAnimationFrame(this.anim);
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+      this.setState({ dragging: true });
+    };
+    this.move = (e) => {
+      const d = this.drag;
+      if (!d) return;
+      const dx = e.clientX - d.x, dy = e.clientY - d.y;
+      if (this.state.mode === 'ext') { this.setState({ te: d.te - dx / 260 }); return; }
+      const k = 0.22 * this.state.fov / 100;
+      this.setState({ yaw: d.yaw - dx * k, pitch: Math.max(-85, Math.min(85, d.pitch + dy * k)) });
+    };
+    this.up = () => {
+      if (!this.drag) return;
+      this.drag = null;
+      this.setState({ dragging: false });
+      if (this.state.mode === 'ext') this.animTo({ te: Math.round(this.state.te) });
+    };
+    this.wheel = () => {};
+    this.prev = () => this.step(-1);
+    this.next = () => this.step(1);
+    this.zoomIn = () => this.animTo({ fov: Math.max(45, this.state.fov - 20) }, 300);
+    this.zoomOut = () => this.animTo({ fov: Math.min(110, this.state.fov + 20) }, 300);
+    this.toExt = () => this.setState({ mode: 'ext', active: null });
+    this.toInt = () => this.setState({ mode: 'int', active: null });
+    this.closeCard = () => this.setState({ active: null });
+  }
+  componentDidMount() {
+    document.title = this.car.name + ' em 3D · Select Car Automóveis';
+    this.setState({ te: -0.45 });
+    this.t0 = setTimeout(() => this.animTo({ te: 0 }, 900), 400);
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.anim); clearTimeout(this.t0); if (this.ro) this.ro.disconnect(); }
+  step(dir) {
+    if (this.state.mode === 'ext') this.animTo({ te: Math.round(this.state.te) + dir });
+    else this.animTo({ yaw: this.state.yaw + dir * 60 });
+  }
+  animTo(target, dur) {
+    cancelAnimationFrame(this.anim);
+    const from = {}, t0 = performance.now(), D = dur || 450;
+    for (const k in target) from[k] = this.state[k];
+    const tick = (now) => {
+      const q = Math.min(1, (now - t0) / D);
+      const e = 1 - Math.pow(1 - q, 3);
+      const next = {};
+      for (const k in target) next[k] = from[k] + (target[k] - from[k]) * e;
+      this.setState(next);
+      if (q < 1) this.anim = requestAnimationFrame(tick);
+    };
+    this.anim = requestAnimationFrame(tick);
+  }
+  pick(id) { return () => this.setState({ active: id }); }
+  renderVals() {
+    const { mode, te, yaw, pitch, fov, sw, active, dragging } = this.state;
+    const accent = this.props.accent ?? '#d4a64a';
+    const N = this.views.length;
+    const wrap = (x, n) => ((x % n) + n) % n;
+    const cur = wrap(Math.round(te), N);
+    const ext = this.views.map((v, j) => {
+      const d = wrap(te - j + N / 2, N) - N / 2;
+      const ad = Math.abs(d);
+      const hsOn = ad < 0.12 && !dragging;
+      return {
+        src: v.src, flip: v.flip, alt: this.car.name + ' — ' + v.name,
+        x: (-d * 16).toFixed(2), ry: (d * 28).toFixed(2), sc: (1 - ad * 0.05).toFixed(3),
+        o: Math.max(0, 1 - ad * 1.15).toFixed(3), z: Math.round(100 - ad * 10),
+        hs: v.hs.map((h) => ({ x: h[1].toFixed(1), y: h[2].toFixed(1), label: this.H[h[0]][0], pick: this.pick(h[0]), o: hsOn ? 1 : 0, pe: hsOn ? 'auto' : 'none' })),
+      };
+    });
+    const P = (sw / 2) / Math.tan((fov * Math.PI / 180) / 2);
+    const faces = this.faces.map((f) => ({ t: f.t, src: f.src, hs: f.hs.map((h) => ({ x: h[1], y: h[2], label: this.H[h[0]][0], pick: this.pick(h[0]) })) }));
+    const yw = wrap(yaw, 360);
+    const dirI = wrap(Math.round(yw / 90), 4);
+    const intLabel = pitch > 55 ? 'Teto' : pitch < -55 ? 'Bancos e console' : this.dirs[dirI][0];
+    const isExt = mode === 'ext';
+    const dots = isExt
+      ? this.views.map((v, j) => ({ w: j === cur ? 26 : 10, c: j === cur ? accent : 'rgba(255,255,255,0.25)', label: v.name, go: () => this.animTo({ te: te + (wrap(j - te + N / 2, N) - N / 2) }) }))
+      : this.dirs.map((d, j) => ({ w: j === dirI ? 26 : 10, c: j === dirI ? accent : 'rgba(255,255,255,0.25)', label: d[0], go: () => this.animTo({ yaw: yaw + (wrap(d[1] - yw + 180, 360) - 180), pitch: -6 }) }));
+    const card = active ? { show: true, title: this.H[active][0], text: this.H[active][1] } : { show: false, title: '', text: '' };
+    return {
+      accent, isExt, isInt: !isExt, ext, faces, dots, card,
+      sky: { P: P.toFixed(1), yaw: yaw.toFixed(2), pitch: pitch.toFixed(2) },
+      extLabel: this.views[cur].name, intLabel,
+      hint: isExt ? (this.isCorolla ? 'Arraste para girar · toque nos pontos dourados para ver os detalhes' : 'Arraste para girar ou use as setas') : 'Arraste para olhar em volta, para cima e para baixo · + e − para aproximar',
+      cursor: dragging ? 'grabbing' : 'grab',
+      stageBg: isExt ? '#ffffff' : '#05070c',
+      tabs: {
+        ext: isExt ? 'true' : 'false', int: isExt ? 'false' : 'true',
+        extBg: isExt ? accent : 'transparent', extFg: isExt ? '#05070c' : '#c9ccd2',
+        intBg: isExt ? 'transparent' : accent, intFg: isExt ? '#c9ccd2' : '#05070c',
+      },
+      setStage: this.setStage, down: this.down, move: this.move, up: this.up, wheel: this.wheel,
+      prev: this.prev, next: this.next, zoomIn: this.zoomIn, zoomOut: this.zoomOut,
+      toExt: this.toExt, toInt: this.toInt, closeCard: this.closeCard,
+      car: this.car, others: this.others,
+      specs: [
+        { k: 'Modelo', v: this.carData.name }, { k: 'Ano', v: String(this.carData.year) },
+        { k: 'Quilometragem', v: this.carData.km.toLocaleString('pt-BR') + ' km' }, { k: 'Câmbio', v: this.carData.gear },
+        { k: 'Combustível', v: this.carData.fuel }, { k: 'Cor', v: this.carData.color },
+        { k: 'Carroceria', v: this.carData.type }, { k: 'Preço', v: this.car.price },
+      ],
+    };
+  }
+}
+DCMount(Component, {"accent": "#d4a64a"});
+</script>
+</body>
+</html>
