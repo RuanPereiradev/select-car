@@ -351,6 +351,39 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
 .rv-in.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv-in{opacity:1;transform:none;transition:none}.car,.rv,.gal img,.car .ph img{transition:none}}
 .no-js .rv-in{opacity:1;transform:none}
+
+/* ===== celular ===== */
+@media(max-width:640px){
+  .topbar .wrap{min-height:34px;flex-wrap:nowrap;gap:12px;font-size:11px}
+  .topbar .tb-long,.hide-sm{display:none}
+  .hdr .wrap{min-height:64px;gap:16px}
+  .brand img{height:34px}
+  .brand b{font-size:18px}
+  .brand small{font-size:9px;letter-spacing:.36em}
+  .menu-btn{height:42px}
+  html{scroll-padding-top:72px}
+  .hero .wrap{gap:8px;padding-top:36px;padding-bottom:64px}
+  .hero h1{font-size:clamp(42px,12.5vw,56px);margin:16px 0 18px}
+  .hero .lead{font-size:16px;margin-bottom:26px}
+  .hero .ctas{display:grid;grid-template-columns:1fr;gap:10px}
+  .hero .ctas .btn{width:100%}
+  .hero .trust{display:grid;grid-template-columns:1fr;gap:10px;margin-top:26px;font-size:13px}
+  .hero-media{margin:-12px -8px 0}
+  .hero-media .tag{margin:-56px 12px 0;align-items:center}
+  .hero-media .tag .pill{padding:9px 12px}
+  .hero-media .tag .pill b{font-size:14px}
+  .hero-media .tag .pill small{display:none}
+  .replay{height:36px;padding:0 10px}
+  .search{margin-top:-32px}
+  .search form{grid-template-columns:1fr 1fr;padding:14px;gap:10px}
+  .search .field select{height:46px;padding:0 10px;font-size:15px}
+  .search form .btn,.search form .field:nth-child(3){grid-column:1/-1}
+  .brands{padding:36px 0 0}
+  .brands li{font-size:15px;letter-spacing:.16em}
+}
+@media(max-width:370px){
+  .search form{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body class="no-js">
@@ -375,10 +408,10 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
 <div class="topbar" role="note">
   <div class="wrap">
     <div class="tb-left">
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Dr.+Paulo+de+Almeida+Sanford,+342,+Colina+Boa+Vista,+Sobral+-+CE" target="_blank" rel="noopener">Av. Dr. Paulo de Almeida Sanford, 342 · Sobral – CE</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Dr.+Paulo+de+Almeida+Sanford,+342,+Colina+Boa+Vista,+Sobral+-+CE" target="_blank" rel="noopener"><span class="tb-long">Av. Dr. Paulo de Almeida Sanford, 342 · </span>Sobral – CE</a>
       <span class="tb-hide">Seg a sex 8h–18h · Sáb 8h–12h</span>
     </div>
-    <a href="https://wa.me/5588997352608" target="_blank" rel="noopener">WhatsApp (88) 9 9735-2608</a>
+    <a href="https://wa.me/5588997352608" target="_blank" rel="noopener"><span class="tb-long">WhatsApp </span>(88) 9 9735-2608</a>
   </div>
 </div>
 
@@ -424,7 +457,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
 <section class="hero" id="topo" aria-labelledby="hero-h">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Nova loja · Colina Boa Vista · Sobral – CE</span>
+      <span class="eyebrow">Nova loja · <span class="hide-sm">Colina Boa Vista · </span>Sobral – CE</span>
       <h1 id="hero-h">Seu próximo carro <span class="hl">está aqui.</span></h1>
       <p class="lead">Seminovos escolhidos um a um, com laudo cautelar, ficha completa e visualização em 3D. Você escolhe pelo site, tira as dúvidas no WhatsApp e só vem buscar.</p>
       <div class="ctas">
