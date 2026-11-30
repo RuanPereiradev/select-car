@@ -237,8 +237,9 @@ input[type=range]{width:100%;accent-color:#000;height:28px}
 
 /* reviews */
 .reviews{background:radial-gradient(900px 500px at 15% 10%,rgba(245,196,0,.08),transparent 60%),#050505}
-.rv-wrap{display:grid;gap:32px}
-@media(min-width:1000px){.rv-wrap{grid-template-columns:320px 1fr;align-items:start}}
+.rv-wrap{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+.rv-wrap > *{min-width:0}
+@media(min-width:1000px){.rv-wrap{grid-template-columns:320px minmax(0,1fr);align-items:start}}
 .score{background:#0e0e0e;border:1px solid var(--line);border-radius:8px;padding:28px}
 @media(min-width:1000px){.score{position:sticky;top:100px}}
 .score .big{font:500 76px/1 var(--head)}
@@ -380,6 +381,98 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
   .search form .btn,.search form .field:nth-child(3){grid-column:1/-1}
   .brands{padding:36px 0 0}
   .brands li{font-size:15px;letter-spacing:.16em}
+}
+/* ===== celular: conteúdo compacto, imagens menores ===== */
+@media(max-width:640px){
+  .sec{padding:56px 0}
+  .sec-head{margin-bottom:26px;gap:12px}
+  h2{font-size:clamp(30px,9vw,40px)}
+  .lead{font-size:15px}
+
+  /* carros: cartão em linha, foto pequena à esquerda */
+  .featured{margin-bottom:28px}
+  .featured .info{gap:12px;padding:20px}
+  .featured .specs{display:none}
+  .filters{gap:6px;margin-bottom:16px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(var(--gut)*-1);margin-right:calc(var(--gut)*-1);padding:2px var(--gut)}
+  .filters::-webkit-scrollbar{display:none}
+  .filters .count{display:none}
+  .chip{min-height:38px;padding:8px 14px;flex:none}
+  .grid-cars{grid-template-columns:1fr;gap:10px}
+  .car{display:grid;grid-template-columns:118px 1fr;border-radius:6px}
+  .car:hover{transform:none;box-shadow:none}
+  .car .ph{aspect-ratio:auto;height:100%;min-height:118px}
+  .car .ph .badges,.car .ph .ficha{display:none}
+  .car .body{padding:10px 12px;gap:4px}
+  .car .k{font-size:11px}
+  .car h3{font-size:15px;line-height:1.15}
+  .car .meta{display:none}
+  .car .pr{padding-top:6px;margin-top:2px;border-top:0;align-items:center}
+  .car .pr b{font-size:19px}
+  .car .pr small{font-size:11px;margin-top:3px}
+  .car .pr .btn{display:none}
+  .car .acts{gap:6px;margin-top:4px}
+  .car .acts .btn{min-height:36px;padding:8px 6px;font-size:11px;letter-spacing:.08em;gap:6px}
+  .car .acts .btn svg{width:14px;height:14px}
+  .car.cta{display:flex;flex-direction:column;padding:18px;gap:12px}
+  .car.cta .ic{display:none}
+  .car.cta h3{font-size:20px}
+  .car.cta p{font-size:14px;margin-top:6px!important}
+  .more{margin-top:24px}
+
+  /* por que / passos */
+  .pillar{padding:18px;gap:8px;flex-direction:row;align-items:flex-start;flex-wrap:wrap}
+  .pillar .ic{width:40px;height:40px}
+  .pillar .ic svg{width:20px;height:20px}
+  .pillar h3{font-size:17px;flex:1;align-self:center}
+  .pillar p{flex-basis:100%;font-size:14px}
+  .steps{margin-top:32px;gap:10px}
+  .step{padding:16px 16px}
+  .step .n{font-size:30px}
+  .step h3{margin:6px 0 4px;font-size:18px}
+  .step p{font-size:14px}
+
+  /* depoimentos: carrossel de arrastar */
+  .score{padding:18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+  .score .big{font-size:48px;grid-row:span 2}
+  .score .g{margin:0;font-size:13px}
+  .score .bars{display:none}
+  .score .btn{grid-column:1/-1;min-height:42px}
+  .score .btn + .btn{margin-top:0}
+  .rv-list{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--gut)*-1);padding:2px var(--gut) 10px;scrollbar-width:none}
+  .rv-list::-webkit-scrollbar{display:none}
+  .rv,.rv.feature{flex:0 0 80%;scroll-snap-align:center;display:flex;flex-direction:column}
+  .rv:hover{transform:none}
+  .rv .car-strip,.rv.feature .car-strip{height:86px;min-height:0}
+  .rv .car-strip .bought{font-size:9px;padding:6px 7px;left:10px;top:10px}
+  .rv .who,.rv.feature .who{margin-top:-26px;padding:0 14px;gap:10px}
+  .rv .who img{width:52px;height:52px;border-width:2px}
+  .rv .who b,.rv.feature .who b{font-size:15px;margin-top:22px}
+  .rv .txt{padding:10px 14px 14px;gap:8px}
+  .rv blockquote,.rv.feature blockquote{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+  .rv-hint{display:block!important}
+  .deliveries{margin-top:28px}
+  .deliveries h3{margin-bottom:12px;font-size:16px}
+  .del-row{display:flex;overflow-x:auto;gap:8px;margin:0 calc(var(--gut)*-1);padding:0 var(--gut);scrollbar-width:none}
+  .del-row::-webkit-scrollbar{display:none}
+  .del{flex:0 0 104px}
+  .del img.f{width:32px;height:32px;right:6px;bottom:6px}
+  .del span{font-size:9px;left:6px;bottom:8px}
+
+  /* loja: fotos menores */
+  .gal{grid-auto-rows:78px;gap:8px}
+  .gal figcaption{left:8px;bottom:8px;padding:5px 7px;font-size:11px}
+  .gal figcaption small{display:none}
+  .store-info{margin-top:16px;grid-template-columns:1fr 1fr}
+  .store-info div{padding:14px}
+  .store-info dd{font-size:13px}
+
+  /* financiamento, dúvidas e contato */
+  .panel-w{padding:18px}
+  .result b{font-size:32px}
+  .faq summary{padding:16px;font-size:16px}
+  .faq details p{padding:0 16px 16px;font-size:14px}
+  .ct .list{margin:20px 0 24px}
+  .map,.map iframe{min-height:260px}
 }
 @media(max-width:370px){
   .search form{grid-template-columns:1fr}
@@ -623,7 +716,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
         <a class="btn btn-gold" href="https://www.google.com/maps/search/?api=1&amp;query=Select+Car+Autom%C3%B3veis+Sobral" target="_blank" rel="noopener">Ver no Google</a>
         <a class="btn btn-ghost" href="https://wa.me/5588997352608?text=Ol%C3%A1!%20Comprei%20meu%20carro%20com%20voc%C3%AAs%20e%20quero%20deixar%20meu%20depoimento." target="_blank" rel="noopener">Deixar meu depoimento</a>
       </aside>
-      <div class="rv-list" id="reviews"></div>
+      <div><p class="rv-hint" style="display:none;margin:0 0 10px;font:400 12px var(--mono);color:var(--dim-2)">Arraste para o lado para ver mais →</p><div class="rv-list" id="reviews"></div></div>
     </div>
 
     <div class="deliveries rv-in">
