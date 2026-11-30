@@ -5,6 +5,7 @@ Abra o index.html no navegador. Páginas:
   estoque.html                     estoque com filtros e ficha de cada carro
   carro-3d.html                    qualquer carro em 3D: carro-3d.html?carro=civic
   corolla-3d.html                  atalho antigo, redireciona para o Corolla em 3D
+  ar.html                          realidade aumentada: ar.html?carro=civic (câmera do celular)
   index-versao-claude-design.html  versão anterior, guardada só para comparação
 
 Seções da landing page:
@@ -32,6 +33,17 @@ Fotos para o 3D de cada carro (pasta assets/3d):
   O interior 360° é o mesmo para todos os carros e é ilustrativo. Para um 360°
   real de cada carro, são 6 fotos tiradas do centro da cabine (frente, trás,
   esquerda, direita, teto e piso), por exemplo com uma câmera 360°.
+
+Realidade aumentada (ar.html):
+  Usa o <model-viewer> do Google (assets/vendor). No Android abre o Scene Viewer/WebXR,
+  no iPhone abre o Quick Look. Só funciona em HTTPS (GitHub Pages já é HTTPS).
+  Hoje todos os carros mostram um MODELO DE DEMONSTRAÇÃO (carro conceito, CC-BY 4.0).
+  Para mostrar o carro de verdade, gere um .glb de cada carro:
+    - escaneando o carro no pátio com o celular (apps de fotogrametria como
+      Polycam, KIRI Engine ou Luma, que exportam .glb), ou
+    - comprando o modelo 3D do carro (CGTrader, TurboSquid, Sketchfab).
+  Deixe o arquivo com menos de 5 MB, coloque em assets/modelos e informe em
+  assets/carros.js no campo ar.
 
 IMPORTANTE ANTES DE PUBLICAR
   Os carros, preços, depoimentos, nomes, fotos de clientes, a nota 4,9 e as

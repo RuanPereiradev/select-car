@@ -119,7 +119,7 @@ p{margin:0;text-wrap:pretty}
 .hero-media .tag .pill{background:rgba(3,9,18,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line-2);border-radius:var(--r);padding:12px 14px}
 .hero-media .tag .pill b{display:block;font:500 16px/1.1 var(--head);text-transform:uppercase;letter-spacing:.04em}
 .hero-media .tag .pill small{font:400 11px var(--mono);color:var(--dim)}
-.replay{background:rgba(0,0,0,.7);border:1px solid var(--line-2);border-radius:var(--r);height:40px;padding:0 12px;cursor:pointer;font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
+.replay{text-decoration:none;color:var(--text);background:rgba(0,0,0,.7);border:1px solid var(--line-2);border-radius:var(--r);height:40px;padding:0 12px;cursor:pointer;font:400 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;display:inline-flex;align-items:center;gap:8px}
 .replay:hover{border-color:var(--gold);color:var(--gold)}
 
 /* search */
@@ -375,7 +375,9 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
   .hero-media .tag .pill{padding:9px 12px}
   .hero-media .tag .pill b{font-size:14px}
   .hero-media .tag .pill small{display:none}
-  .replay{height:36px;padding:0 10px}
+  .replay{height:36px;padding:0 10px;white-space:nowrap}
+  .hero-media .tag{justify-content:flex-end}
+  .hero-media .tag .pill{display:none}
   .search{margin-top:-32px}
   .search form{grid-template-columns:1fr 1fr;padding:14px;gap:10px}
   .search .field select{height:46px;padding:0 10px;font-size:15px}
@@ -583,7 +585,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
       </video>
       <div class="tag">
         <div class="pill"><b>Chegou carro novo</b><small>Toda semana tem novidade no estoque</small></div>
-        <button class="replay" type="button" id="replay"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg>Rever</button>
+        <span style="display:flex;gap:8px"><a class="replay" href="ar.html"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Zm-8 4.5 8 4.5 8-4.5M12 12v9"/></svg>Ver em AR</a><button class="replay" type="button" id="replay"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg>Rever</button></span>
       </div>
     </div>
   </div>
@@ -937,7 +939,7 @@ function openCar(id){
     '<div class="price" style="font:500 36px/1 var(--head);color:var(--gold)">' + money(c.price) + '</div>' +
     '<dl class="specs"><div><dt>Ano</dt><dd>' + c.year + '</dd></div><div><dt>Km</dt><dd>' + km(c.km) + '</dd></div><div><dt>Câmbio</dt><dd>' + c.gear + '</dd></div><div><dt>Combustível</dt><dd>' + c.fuel + '</dd></div><div><dt>Cor</dt><dd>' + c.color + '</dd></div><div><dt>Laudo</dt><dd>Aprovado</dd></div></dl>' +
     '<ul class="clean items">' + c.items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' +
-    '<div class="acts"><a class="btn btn-wa" href="' + waCar(c) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Tenho interesse</a><button class="btn btn-ghost" type="button" data-sim="' + c.id + '">Simular parcela</button>' + '<a class="btn btn-ghost" href="' + url3d(c) + '">Ver em 3D</a>' + '</div></div></div>';
+    '<div class="acts"><a class="btn btn-wa" href="' + waCar(c) + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Tenho interesse</a><button class="btn btn-ghost" type="button" data-sim="' + c.id + '">Simular parcela</button>' + '<a class="btn btn-ghost" href="' + url3d(c) + '">Ver em 3D</a><a class="btn btn-ghost" href="ar.html?carro=' + c.id + '">Na minha garagem (AR)</a>' + '</div></div></div>';
   modal.showModal();
   modal.querySelector('[data-x]').focus();
 }
@@ -991,7 +993,7 @@ $('#reviews').innerHTML = REVIEWS.map(r => {
 $('#deliveries').innerHTML = REVIEWS.slice(0, 6).map(r => { const c = byId[r.car];
   return '<div class="del' + '"><img class="c" src="' + c.photo + '" alt="' + esc(c.name) + ' entregue para ' + esc(r.name) + '" loading="lazy"' + (c.studio ? ' style="object-fit:contain;background:#eceef1;padding:8px"' : '') + '><img class="f" src="' + r.face + '" alt="" loading="lazy"><span>' + esc(r.name.split(' ')[0]) + ' · ' + esc(r.city.split(' –')[0]) + '</span></div>'; }).join('');
 
-$('#credits').innerHTML = CREDITS.map(([w, a, l, u]) => '<li>' + w + ': <a href="' + u + '" target="_blank" rel="noopener">' + a + '</a>, ' + l + '</li>').join('') + '<li>Fotos dos carros recortadas, com fundo removido e espelhadas no visualizador 3D.</li>';
+$('#credits').innerHTML = CREDITS.map(([w, a, l, u]) => '<li>' + w + ': <a href="' + u + '" target="_blank" rel="noopener">' + a + '</a>, ' + l + '</li>').join('') + '<li>Fotos dos carros recortadas, com fundo removido e espelhadas no visualizador 3D.</li>' + '<li>Modelo 3D da realidade aumentada: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, Khronos Group, CC-BY 4.0 (editado: logos removidos).</li>';
 
 /* menu mobile */
 const drawer = $('#drawer'), menuBtn = $('#menuBtn');

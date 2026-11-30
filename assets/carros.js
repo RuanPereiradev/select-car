@@ -12,6 +12,9 @@
                  side   lateral com a dianteira virada para a direita (opcional)
                  rear   traseira 3/4 com a traseira virada para a esquerda
                As fotos são espelhadas automaticamente para mostrar o outro lado.
+    ar         (opcional) modelo 3D .glb do carro para a realidade aumentada (ar.html),
+               ex.: ar: 'assets/modelos/civic.glb'. Sem ele, ar.html mostra o modelo
+               de demonstração. arColors: [['NomeDaVariante', 'Rótulo', '#cor'], ...]
 
   Dados e fotos de EXEMPLO: troque pelos carros reais da loja.
 */
