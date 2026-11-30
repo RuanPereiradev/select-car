@@ -127,7 +127,7 @@ p{margin:0;text-wrap:pretty}
 .search form{background:#111;border:1px solid var(--line-2);border-radius:6px;padding:18px;display:grid;gap:12px;grid-template-columns:1fr;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
 @media(min-width:760px){.search form{grid-template-columns:1fr 1fr 1fr auto;align-items:end}}
 .field label{display:block;font:500 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim-2);margin-bottom:8px}
-.field select,.field input{width:100%;height:48px;background:#000;border:1px solid var(--line-2);border-radius:var(--r);padding:0 14px;color:var(--text)}
+.field select,.field input{min-width:0;max-width:100%;text-overflow:ellipsis;width:100%;height:48px;background:#000;border:1px solid var(--line-2);border-radius:var(--r);padding:0 14px;color:var(--text)}
 .field select:focus-visible,.field input:focus-visible{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(245,196,0,.45)}
 .light .field label{color:rgba(0,0,0,.6)}
 .light .field select,.light .field input,.light .field textarea{background:#fff;border-color:rgba(0,0,0,.18);color:#000}
@@ -213,8 +213,9 @@ p{margin:0;text-wrap:pretty}
 .step p{color:var(--dim);font-size:15px}
 
 /* finance */
-.fin{display:grid;gap:24px}
-@media(min-width:960px){.fin{grid-template-columns:1fr 1fr}}
+.fin{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.fin > *{min-width:0}
+@media(min-width:960px){.fin{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .panel-w{background:#fff;border:1px solid var(--ink-line);border-radius:8px;padding:clamp(22px,3vw,36px)}
 .panel-w h3{margin-bottom:6px}
 .panel-w > p{color:var(--ink-dim);font-size:15px;margin-bottom:22px}
@@ -229,9 +230,9 @@ input[type=range]{width:100%;accent-color:#000;height:28px}
 .result small{font:400 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .result b{font:500 clamp(36px,4vw,48px)/1 var(--head);color:var(--gold)}
 .result p{font-size:13px;color:var(--dim)}
-.form-grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.form-grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .form-grid .full{grid-column:1/-1}
-@media(max-width:520px){.form-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.form-grid{grid-template-columns:minmax(0,1fr)}}
 .field textarea{width:100%;min-height:96px;border:1px solid rgba(0,0,0,.18);border-radius:var(--r);padding:12px 14px;resize:vertical}
 .light .field select:focus-visible,.light .field input:focus-visible,.light .field textarea:focus-visible{border-color:#000;outline:none;box-shadow:0 0 0 3px rgba(0,0,0,.25)}
 
@@ -418,6 +419,8 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
   .car.cta h3{font-size:20px}
   .car.cta p{font-size:14px;margin-top:6px!important}
   .more{margin-top:24px}
+  .more .btn,.ct .btn,.score .btn{white-space:normal;text-align:center;line-height:1.25}
+  .more .btn{width:100%}
 
   /* por que / passos */
   .pillar{padding:18px;gap:8px;flex-direction:row;align-items:flex-start;flex-wrap:wrap}
@@ -468,7 +471,17 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
 
   /* financiamento, dúvidas e contato */
   .panel-w{padding:18px}
-  .result b{font-size:32px}
+  .panel-w > p{margin-bottom:16px;font-size:14px}
+  .range-row{margin-bottom:16px}
+  .range-row .top{gap:10px}
+  .range-row label{font-size:11px}
+  .range-row output{font-size:17px;white-space:nowrap}
+  .terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .terms .chip{padding:8px 0;text-align:center}
+  .result{padding:16px}
+  .result b{font-size:clamp(26px,8vw,32px)}
+  .result p{font-size:12px}
+  #sim-wa{white-space:normal;text-align:center;line-height:1.3}
   .faq summary{padding:16px;font-size:16px}
   .faq details p{padding:0 16px 16px;font-size:14px}
   .ct .list{margin:20px 0 24px}
@@ -934,7 +947,7 @@ modal.addEventListener('close', () => { if (lastFocus) lastFocus.focus(); });
 /* simulador */
 const terms = [24,36,48,60]; let term = 48;
 $('#terms').innerHTML = terms.map(t => '<button class="chip" type="button" data-term="' + t + '" aria-pressed="' + (t === term) + '">' + t + 'x</button>').join('');
-$('#sim-car').innerHTML = '<option value="">Outro valor</option>' + CARS.map(c => '<option value="' + c.id + '">' + esc(c.name) + ' ' + c.year + ' · ' + money(c.price) + '</option>').join('');
+$('#sim-car').innerHTML = '<option value="">Outro valor</option>' + CARS.map(c => '<option value="' + c.id + '">' + esc(c.name) + ' ' + c.year + '</option>').join('');
 $('#t-want').insertAdjacentHTML('beforeend', CARS.map(c => '<option>' + esc(c.name) + ' ' + c.year + '</option>').join(''));
 function calc(){
   const v = +$('#sim-val').value, ep = +$('#sim-ent').value, e = v * ep / 100, fin = v - e, p = pmt(fin, term);
