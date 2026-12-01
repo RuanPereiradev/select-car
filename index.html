@@ -259,19 +259,6 @@ input[type=range]{width:100%;accent-color:#000;height:28px}
 .del img.f{position:absolute;right:8px;bottom:8px;width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);object-fit:cover}
 .del span{position:absolute;left:8px;bottom:10px;font:400 11px var(--mono);background:rgba(0,0,0,.7);padding:4px 6px;border-radius:3px}
 
-/* store */
-.gal{display:grid;gap:12px;grid-template-columns:repeat(6,1fr);grid-auto-rows:130px}
-.gal figure{margin:0;position:relative;border-radius:6px;overflow:hidden;background:#111}
-.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.gal figure:hover img{transform:scale(1.05)}
-.gal figcaption{position:absolute;left:12px;bottom:12px;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid var(--line-2);padding:8px 10px;border-radius:3px;font:500 13px/1.1 var(--head);text-transform:uppercase;letter-spacing:.08em}
-.gal figcaption small{display:block;font:400 11px var(--mono);text-transform:none;letter-spacing:0;color:var(--dim);margin-top:4px}
-.g1{grid-column:span 4;grid-row:span 3}.g2{grid-column:span 2;grid-row:span 3}.g3{grid-column:span 3;grid-row:span 2}.g4{grid-column:span 3;grid-row:span 2}
-@media(max-width:760px){.gal{grid-template-columns:1fr 1fr;grid-auto-rows:120px}.g1{grid-column:span 2;grid-row:span 2}.g2{grid-column:span 1;grid-row:span 3}.g3{grid-column:span 1;grid-row:span 3}.g4{grid-column:span 2;grid-row:span 2}}
-.store-info{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.store-info div{background:#070707;padding:22px}
-.store-info dt{font:400 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.store-info dd{margin:8px 0 0;font-size:15px;color:var(--dim)}
 
 /* faq */
 .faq{display:grid;gap:10px;max-width:880px}
@@ -328,7 +315,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
 /* reveal */
 .rv-in{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .rv-in.on{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv-in{opacity:1;transform:none;transition:none}.car,.rv,.gal img,.car .ph img{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv-in{opacity:1;transform:none;transition:none}.car,.rv,.car .ph img{transition:none}}
 .no-js .rv-in{opacity:1;transform:none}
 
 /* ===== celular ===== */
@@ -421,13 +408,6 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
   .del img.f{width:32px;height:32px;right:6px;bottom:6px}
   .del span{font-size:9px;left:6px;bottom:8px}
 
-  /* loja: fotos menores */
-  .gal{grid-auto-rows:78px;gap:8px}
-  .gal figcaption{left:8px;bottom:8px;padding:5px 7px;font-size:11px}
-  .gal figcaption small{display:none}
-  .store-info{margin-top:16px;grid-template-columns:1fr 1fr}
-  .store-info div{padding:14px}
-  .store-info dd{font-size:13px}
 
   /* financiamento, dúvidas e contato */
   .panel-w{padding:18px}
@@ -486,7 +466,6 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
       <a href="#estoque">Estoque</a>
       <a href="#financiamento">Financiamento</a>
       <a href="#depoimentos">Clientes</a>
-      <a href="#loja">A loja</a>
       <a href="#contato">Contato</a>
     </nav>
     <a class="btn btn-gold btn-sm btn-hdr" href="https://wa.me/5588997352608" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
@@ -504,8 +483,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
     <a class="di" href="#estoque"><span>01</span>Estoque</a>
     <a class="di" href="#financiamento"><span>02</span>Financiamento</a>
     <a class="di" href="#depoimentos"><span>03</span>Clientes</a>
-    <a class="di" href="#loja"><span>04</span>A loja</a>
-    <a class="di" href="#contato"><span>05</span>Contato</a>
+    <a class="di" href="#contato"><span>04</span>Contato</a>
     <a class="btn btn-gold" style="margin-top:24px" href="https://wa.me/5588997352608" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
   </div>
 </div>
@@ -659,36 +637,11 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
   </div>
 </section>
 
-<!-- A LOJA -->
-<section class="sec" id="loja" aria-labelledby="loja-h">
-  <div class="wrap">
-    <div class="sec-head split rv-in">
-      <div>
-        <span class="eyebrow">04 · A loja</span>
-        <h2 id="loja-h" style="margin-top:16px">Uma fachada que você <span class="hl">reconhece de longe.</span></h2>
-      </div>
-      <p class="lead">Torre de chapa perfurada com o monograma SC aceso, vitrine do chão ao teto e o letreiro na lateral. Venha tomar um café e ver os carros de perto.</p>
-    </div>
-    <div class="gal rv-in">
-      <figure class="g1"><img src="assets/img/fachada-4k.jpg" alt="Fachada da Select Car à noite, com a torre iluminada e o letreiro" loading="lazy"><figcaption>A fachada<small>Av. Dr. Paulo de Almeida Sanford</small></figcaption></figure>
-      <figure class="g2"><img src="assets/img/torre-4k.jpg" alt="Torre de chapa perfurada com o monograma SC aceso" loading="lazy" style="object-position:50% 30%"><figcaption>A torre<small>Monograma SC aceso</small></figcaption></figure>
-      <figure class="g3"><img src="assets/img/vitrine-4k.jpg" alt="Vitrine envidraçada da loja iluminada" loading="lazy"><figcaption>A vitrine<small>Do chão ao teto</small></figcaption></figure>
-      <figure class="g4"><img src="assets/img/letreiro-4k.jpg" alt="Letreiro Select Car Automóveis na parede lateral" loading="lazy"><figcaption>O letreiro<small>Parede lateral</small></figcaption></figure>
-    </div>
-    <dl class="store-info">
-      <div><dt>Endereço</dt><dd>Av. Dr. Paulo de Almeida Sanford, 342<br>Colina Boa Vista, Sobral – CE</dd></div>
-      <div><dt>Horário</dt><dd>Segunda a sexta, 8h às 18h<br>Sábado, 8h às 12h</dd></div>
-      <div><dt>WhatsApp</dt><dd><a href="https://wa.me/5588997352608" target="_blank" rel="noopener">(88) 9 9735-2608</a></dd></div>
-      <div><dt>Estacionamento</dt><dd>Vagas para clientes na frente da loja</dd></div>
-    </dl>
-  </div>
-</section>
-
 <!-- FAQ -->
 <section class="sec light" id="duvidas" aria-labelledby="faq-h">
   <div class="wrap">
     <div class="sec-head rv-in">
-      <span class="eyebrow">05 · Dúvidas frequentes</span>
+      <span class="eyebrow">04 · Dúvidas frequentes</span>
       <h2 id="faq-h">Perguntas <span class="hl">de quem vai comprar.</span></h2>
     </div>
     <div class="faq">
@@ -706,7 +659,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
 <section class="sec contact" id="contato" aria-labelledby="ct-h">
   <div class="wrap ct">
     <div class="rv-in">
-      <span class="eyebrow">06 · Contato</span>
+      <span class="eyebrow">05 · Contato</span>
       <h2 id="ct-h" style="margin-top:16px">Seu novo carro <span class="hl">espera por você.</span></h2>
       <div class="list">
         <a href="https://wa.me/5588997352608" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span><b>WhatsApp</b>(88) 9 9735-2608</span></a>
