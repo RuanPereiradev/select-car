@@ -53,6 +53,7 @@ p{margin:0;text-wrap:pretty}
 .sec-head{display:grid;grid-template-columns:1fr;gap:18px;margin-bottom:clamp(36px,5vw,56px)}
 @media(min-width:900px){.sec-head.split{grid-template-columns:1.1fr 1fr;align-items:end;gap:48px}}
 .light{background:var(--paper);color:#000}
+.light + .light{border-top:1px solid rgba(0,0,0,.08)}
 .dark-2{background:var(--ink-2)}
 
 /* buttons */
@@ -197,20 +198,6 @@ p{margin:0;text-wrap:pretty}
 .empty{display:none;padding:40px;text-align:center;border:1px dashed rgba(0,0,0,.25);border-radius:8px;color:var(--ink-dim)}
 .more{display:flex;justify-content:center;margin-top:40px}
 
-/* pillars */
-.pillars{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.pillar{background:#070707;padding:32px 28px;display:flex;flex-direction:column;gap:14px;transition:background .3s}
-.pillar:hover{background:#111}
-.pillar .ic{width:52px;height:52px;display:grid;place-items:center;border-radius:6px;background:var(--gold-soft);box-shadow:inset 0 0 0 1px rgba(245,196,0,.35);color:var(--gold)}
-.pillar .ic svg{width:26px;height:26px}
-.pillar p{color:var(--dim);font-size:15px}
-
-/* steps */
-.steps{display:grid;gap:20px;margin-top:64px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));counter-reset:s}
-.step{position:relative;padding:26px 24px 26px 24px;border-top:2px solid var(--gold);background:linear-gradient(180deg,rgba(245,196,0,.06),transparent 70%)}
-.step .n{font:500 48px/1 var(--head);color:rgba(245,196,0,.9)}
-.step h3{margin:12px 0 8px}
-.step p{color:var(--dim);font-size:15px}
 
 /* finance */
 .fin{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
@@ -424,17 +411,6 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
   .more .btn,.ct .btn,.score .btn{white-space:normal;text-align:center;line-height:1.25}
   .more .btn{width:100%}
 
-  /* por que / passos */
-  .pillar{padding:18px;gap:8px;flex-direction:row;align-items:flex-start;flex-wrap:wrap}
-  .pillar .ic{width:40px;height:40px}
-  .pillar .ic svg{width:20px;height:20px}
-  .pillar h3{font-size:17px;flex:1;align-self:center}
-  .pillar p{flex-basis:100%;font-size:14px}
-  .steps{margin-top:32px;gap:10px}
-  .step{padding:16px 16px}
-  .step .n{font-size:30px}
-  .step h3{margin:6px 0 4px;font-size:18px}
-  .step p{font-size:14px}
 
   /* depoimentos: carrossel de arrastar */
   .score{padding:18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
@@ -500,13 +476,9 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.86 9.86 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24a8.24 8.24 0 0 1 8.24 8.25c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.4 8.3 8 9 4.6-.7 8-4 8-9V6l-8-3Z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
-  <symbol id="i-hand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m11 17 2 2a1 1 0 1 0 3-3m-2-1 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4m0 7-1 1M3 3l1 1m-1 7 6.5 6.5a1 1 0 1 0 3-3"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m10.7 12.3 9.8-9.8M17 6l2.5 2.5M15 8l2 2"/></symbol>
-  <symbol id="i-car" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 17H3v-5l2-5h11l3 5h2v5h-2M5 17a2 2 0 1 0 4 0m-4 0a2 2 0 1 1 4 0m6 0a2 2 0 1 0 4 0m-4 0a2 2 0 1 1 4 0m-10 0h6M5 12h14"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M12 7v5l3 2"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6 3h8l4 4v14H6z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M14 3v4h4M9 12h6M9 16h6"/></symbol>
   <symbol id="i-rotate" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 1 1-2.34-5.66M20 4v4h-4"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
   <symbol id="i-google" viewBox="0 0 24 24"><path fill="#4285F4" d="M21.6 12.23c0-.68-.06-1.36-.18-2.02H12v3.83h5.38a4.6 4.6 0 0 1-2 3.02v2.5h3.24c1.9-1.75 2.98-4.32 2.98-7.33Z"/><path fill="#34A853" d="M12 22c2.7 0 4.98-.89 6.63-2.42l-3.24-2.5c-.9.6-2.05.95-3.39.95-2.6 0-4.81-1.76-5.6-4.12H3.07v2.58A10 10 0 0 0 12 22Z"/><path fill="#FBBC04" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.52H3.07a10 10 0 0 0 0 8.96L6.4 13.9Z"/><path fill="#EA4335" d="M12 5.98c1.47 0 2.79.5 3.83 1.5l2.87-2.87A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.93 5.52L6.4 10.1C7.19 7.74 9.4 5.98 12 5.98Z"/></symbol>
@@ -531,7 +503,6 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#estoque">Estoque</a>
-      <a href="#por-que">Por que a Select</a>
       <a href="#financiamento">Financiamento</a>
       <a href="#depoimentos">Clientes</a>
       <a href="#loja">A loja</a>
@@ -550,11 +521,10 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
       <button class="btn btn-ghost btn-sm" type="button" data-close>Fechar</button>
     </div>
     <a class="di" href="#estoque"><span>01</span>Estoque</a>
-    <a class="di" href="#por-que"><span>02</span>Por que a Select</a>
-    <a class="di" href="#financiamento"><span>03</span>Financiamento</a>
-    <a class="di" href="#depoimentos"><span>04</span>Clientes</a>
-    <a class="di" href="#loja"><span>05</span>A loja</a>
-    <a class="di" href="#contato"><span>06</span>Contato</a>
+    <a class="di" href="#financiamento"><span>02</span>Financiamento</a>
+    <a class="di" href="#depoimentos"><span>03</span>Clientes</a>
+    <a class="di" href="#loja"><span>04</span>A loja</a>
+    <a class="di" href="#contato"><span>05</span>Contato</a>
     <a class="btn btn-gold" style="margin-top:24px" href="https://wa.me/5588997352608" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp</a>
   </div>
 </div>
@@ -633,37 +603,13 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
   </div>
 </section>
 
-<!-- POR QUE -->
-<section class="sec" id="por-que" aria-labelledby="porque-h">
-  <div class="wrap">
-    <div class="sec-head split rv-in">
-      <div>
-        <span class="eyebrow">02 · Por que a Select Car</span>
-        <h2 id="porque-h" style="margin-top:16px">O melhor <span class="hl">está por vir.</span></h2>
-      </div>
-      <p class="lead">Uma loja nova, feita para comprar carro do jeito certo: com transparência, atendimento de verdade e carros que a gente mesmo compraria.</p>
-    </div>
-    <div class="pillars">
-      <div class="pillar rv-in"><span class="ic"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Qualidade que você confia</h3><p>Laudo cautelar aprovado, revisão feita e histórico conferido em cada carro.</p></div>
-      <div class="pillar rv-in"><span class="ic"><svg aria-hidden="true"><use href="#i-hand"/></svg></span><h3>Atendimento que faz a diferença</h3><p>Você fala direto com quem está na loja, do primeiro contato à entrega da chave.</p></div>
-      <div class="pillar rv-in"><span class="ic"><svg aria-hidden="true"><use href="#i-key"/></svg></span><h3>As melhores oportunidades</h3><p>Preço justo, avaliação honesta do seu usado e condições que cabem no bolso.</p></div>
-      <div class="pillar rv-in"><span class="ic"><svg aria-hidden="true"><use href="#i-car"/></svg></span><h3>Seu novo carro espera por você</h3><p>Escolha pelo site, veja em 3D e venha buscar com a documentação pronta.</p></div>
-    </div>
-
-    <ol class="clean steps">
-      <li class="step rv-in"><span class="n">01</span><h3>Escolha pelo site</h3><p>Veja fotos e ficha, gire cada carro em 3D e olhe o interior em 360°.</p></li>
-      <li class="step rv-in"><span class="n">02</span><h3>Fale no WhatsApp</h3><p>Tire dúvidas, peça mais fotos, simule o financiamento e avalie seu carro na troca.</p></li>
-      <li class="step rv-in"><span class="n">03</span><h3>Venha buscar</h3><p>Test drive, assinatura e documentação resolvidos. Você sai com a chave na mão.</p></li>
-    </ol>
-  </div>
-</section>
 
 <!-- FINANCIAMENTO -->
 <section class="sec light" id="financiamento" aria-labelledby="fin-h">
   <div class="wrap">
     <div class="sec-head split rv-in">
       <div>
-        <span class="eyebrow">03 · Financiamento e troca</span>
+        <span class="eyebrow">02 · Financiamento e troca</span>
         <h2 id="fin-h" style="margin-top:16px">Faça a conta <span class="hl">antes de sair de casa.</span></h2>
       </div>
       <p class="lead">Simule a parcela aqui e mande para a equipe. A gente consulta os bancos parceiros e volta com a melhor condição aprovada para você.</p>
@@ -716,7 +662,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
   <div class="wrap">
     <div class="sec-head split rv-in">
       <div>
-        <span class="eyebrow">04 · Quem comprou, recomenda</span>
+        <span class="eyebrow">03 · Quem comprou, recomenda</span>
         <h2 id="rv-h" style="margin-top:16px">O que nossos <span class="hl">clientes dizem.</span></h2>
       </div>
       <p class="lead">Gente de Sobral e da região que escolheu o carro pelo site, resolveu tudo pelo WhatsApp e saiu da loja dirigindo.</p>
@@ -746,7 +692,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
   <div class="wrap">
     <div class="sec-head split rv-in">
       <div>
-        <span class="eyebrow">05 · A loja</span>
+        <span class="eyebrow">04 · A loja</span>
         <h2 id="loja-h" style="margin-top:16px">Uma fachada que você <span class="hl">reconhece de longe.</span></h2>
       </div>
       <p class="lead">Torre de chapa perfurada com o monograma SC aceso, vitrine do chão ao teto e o letreiro na lateral. Venha tomar um café e ver os carros de perto.</p>
@@ -770,7 +716,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
 <section class="sec light" id="duvidas" aria-labelledby="faq-h">
   <div class="wrap">
     <div class="sec-head rv-in">
-      <span class="eyebrow">06 · Dúvidas frequentes</span>
+      <span class="eyebrow">05 · Dúvidas frequentes</span>
       <h2 id="faq-h">Perguntas <span class="hl">de quem vai comprar.</span></h2>
     </div>
     <div class="faq">
@@ -788,7 +734,7 @@ dialog::backdrop{background:rgba(0,0,0,.7);-webkit-backdrop-filter:blur(4px);bac
 <section class="sec contact" id="contato" aria-labelledby="ct-h">
   <div class="wrap ct">
     <div class="rv-in">
-      <span class="eyebrow">07 · Contato</span>
+      <span class="eyebrow">06 · Contato</span>
       <h2 id="ct-h" style="margin-top:16px">Seu novo carro <span class="hl">espera por você.</span></h2>
       <div class="list">
         <a href="https://wa.me/5588997352608" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg><span><b>WhatsApp</b>(88) 9 9735-2608</span></a>
